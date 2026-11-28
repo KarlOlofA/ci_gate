@@ -1,4 +1,4 @@
-steps:
+jobs:
   - uses: actions/checkout@v4
     with:
       fetch-depth: 0   # full history, otherwise the base ref is unavailable
