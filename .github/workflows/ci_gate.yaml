@@ -1,0 +1,9 @@
+steps:
+  - uses: actions/checkout@v4
+    with:
+      fetch-depth: 0   # full history, otherwise the base ref is unavailable
+  - run: cargo build --release
+  - run: ./target/release/ci_gate
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.sha }}
