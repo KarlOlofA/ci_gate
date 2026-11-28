@@ -81,6 +81,7 @@ impl Executor {
 }
 
 fn gh_read(args: &[String]) -> Result<(), String> {
+    println!("Woompa READ");
     let base = std::env::var("BASE_SHA").expect("BASE_SHA must be set by the workflow");
     let head = std::env::var("HEAD_SHA").expect("HEAD_SHA must be set by the workflow");
 
@@ -129,6 +130,8 @@ fn build_executor(args: &Arguments) -> Result<Executor, String> {
             None => continue,
         };
     }
+
+    println!("Woompa woompa");
 
     Ok(executor)
 }
