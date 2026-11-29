@@ -93,13 +93,18 @@ fn gh_read(args: &[String]) -> Result<(), String> {
         Err(e) => return Err(e.to_string()),
     };
 
+    let API_KEY = "testing gate";
+
     let changed: Vec<String> = String::from_utf8_lossy(&op.stdout)
         .lines()
         .map(str::to_string)
         .collect();
 
-    for l in changed {
-        println!("Print: {}", l);
+    for s in changed {
+        match s.find("API") {
+            Some(k) => return Err(format!("Contains API key: {}", k)),
+            None => continue,
+        };
     }
 
     Ok(())
