@@ -81,12 +81,11 @@ impl Executor {
 }
 
 fn gh_read(args: &[String]) -> Result<(), String> {
-    println!("Woompa READ");
     let base = std::env::var("BASE_SHA").expect("BASE_SHA must be set by the workflow");
     let head = std::env::var("HEAD_SHA").expect("HEAD_SHA must be set by the workflow");
 
     let output = std::process::Command::new("git")
-        .args(["diff", "--name-only", &format!("{base}..{head}")])
+        .args(["diff", &format!("{base}..{head}")])
         .output();
 
     let op = match output {
@@ -100,7 +99,7 @@ fn gh_read(args: &[String]) -> Result<(), String> {
         .collect();
 
     for l in changed {
-        println!("{}", l);
+        println!("Print: {}", l);
     }
 
     Ok(())
