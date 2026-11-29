@@ -31,7 +31,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     };
 
-    executor.run();
+    executor.run()?;
 
     Ok(())
 }
@@ -70,13 +70,15 @@ struct Executor {
 }
 
 impl Executor {
-    fn run(self) {
+    fn run(self) -> Result<(), String> {
         for cmd in self.commands {
             match (cmd.handler)(&[]) {
                 Ok(o) => o,
-                Err(e) => println!("{}", e),
+                Err(e) => return Err(format!("Error: {}", e)),
             }
         }
+
+        Ok(())
     }
 }
 
