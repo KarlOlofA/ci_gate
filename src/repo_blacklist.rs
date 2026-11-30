@@ -1,0 +1,29 @@
+pub fn gh_read(args: &[String]) -> Result<(), String> {
+    let base = std::env::var("BASE_SHA").expect("BASE_SHA must be set by the workflow");
+    let head = std::env::var("HEAD_SHA").expect("HEAD_SHA must be set by the workflow");
+
+    let output = std::process::Command::new("git")
+        .args(["diff", &format!("{base}..{head}")])
+        .output();
+
+    let op = match output {
+        Ok(k) => k,
+        Err(e) => return Err(e.to_string()),
+    };
+
+    let API_KEY = "testing gate";
+
+    let changed: Vec<String> = String::from_utf8_lossy(&op.stdout)
+        .lines()
+        .map(str::to_string)
+        .collect();
+
+    for s in changed {
+        match s.find("API") {
+            Some(k) => return Err(format!("Contains API key: {}", k)),
+            None => continue,
+        };
+    }
+
+    Ok(())
+}
