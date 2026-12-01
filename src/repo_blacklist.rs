@@ -48,6 +48,7 @@ fn blacklist_value_validated(input: String) -> bool {
     }
 
     println!("Parsed after edit ->{}<-", usable);
+    println!("First two ->{}<-", &usable[0..3]);
 
     for b in BLACKLIST {
         let location = match usable.find(b) {
