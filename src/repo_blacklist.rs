@@ -49,6 +49,8 @@ fn blacklist_value_validated(input: String) -> bool {
         return false;
     }
 
+    let api_key_stuff = "test";
+
     println!("Parsed after edit ->{}<-", usable);
     println!("First two ->{}<-", &usable[0..3]);
 
