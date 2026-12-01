@@ -1,3 +1,5 @@
+const BLACKLIST: &[&str] = &["api", "key"];
+
 pub fn gh_read(args: &[String]) -> Result<(), String> {
     let base = std::env::var("BASE_SHA").expect("BASE_SHA must be set by the workflow");
     let head = std::env::var("HEAD_SHA").expect("HEAD_SHA must be set by the workflow");
@@ -19,11 +21,28 @@ pub fn gh_read(args: &[String]) -> Result<(), String> {
         .collect();
 
     for s in changed {
-        match s.find("API") {
-            Some(k) => return Err(format!("Contains API key: {}", k)),
-            None => continue,
-        };
+        if blacklist_value_validated(s) {
+            return Err("Contains a blacklisted value".to_string());
+        }
     }
 
     Ok(())
+}
+
+//Validates wether or not a blacklisted item is in the string and wether it holds a real value.
+fn blacklist_value_validated(input: String) -> bool {
+    let parsed = input.trim().to_lowercase();
+    for b in BLACKLIST {
+        let location = match parsed.find(b) {
+            Some(s) => s,
+            None => continue,
+        };
+
+        if location > 0 {
+            println!("Loc: {}", location);
+            return true;
+        }
+    }
+
+    false
 }
