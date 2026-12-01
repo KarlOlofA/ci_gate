@@ -45,6 +45,7 @@ fn blacklist_value_validated(input: String) -> bool {
 
     let chars: Vec<char> = usable.chars().collect();
 
+    println!("First two ->{}<-", &usable[0..2]);
     if chars[0] == '/' && (chars[1] == '/' || chars[1] == '*') {
         return false;
     }
@@ -52,7 +53,6 @@ fn blacklist_value_validated(input: String) -> bool {
     let api_key_stuff = "test";
 
     println!("Parsed after edit ->{}<-", usable);
-    println!("First two ->{}<-", &usable[0..3]);
 
     for b in BLACKLIST {
         let location = match usable.find(b) {
