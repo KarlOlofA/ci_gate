@@ -33,6 +33,10 @@ pub fn gh_read(args: &[String]) -> Result<(), String> {
 fn blacklist_value_validated(input: String) -> bool {
     let parsed = input.trim().to_lowercase();
     for b in BLACKLIST {
+        if &parsed[0..1] == "//" || &parsed[0..1] == "/*" {
+            continue;
+        }
+
         let location = match parsed.find(b) {
             Some(s) => s,
             None => continue,
