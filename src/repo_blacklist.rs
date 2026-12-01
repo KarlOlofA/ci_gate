@@ -42,6 +42,8 @@ fn blacklist_value_validated(input: String) -> bool {
 
     parsed = chars.into_iter().collect();
 
+    println!("Parsed after edit ->{}<-", parsed);
+
     for b in BLACKLIST {
         if &parsed[0..1] == "//" || &parsed[0..1] == "/*" {
             continue;
