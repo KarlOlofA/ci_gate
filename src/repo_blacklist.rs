@@ -39,7 +39,7 @@ fn blacklist_value_validated(input: String) -> bool {
         };
 
         if location > 0 {
-            println!("Loc: {}", location);
+            println!("Loc: {} \n{} | {}", input, parsed, location);
             return true;
         }
     }
