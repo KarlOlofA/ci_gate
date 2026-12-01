@@ -43,7 +43,9 @@ fn blacklist_value_validated(input: String) -> bool {
     let parsed_chars: String = chars.into_iter().collect();
     let usable = parsed_chars.trim().to_lowercase();
 
-    if &usable[0..3] == "//" || &usable[0..3] == "/*" {
+    let chars: Vec<char> = usable.chars().collect();
+
+    if chars[0] == '/' && (chars[1] == '/' || chars[1] == '*') {
         return false;
     }
 
