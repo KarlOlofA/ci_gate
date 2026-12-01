@@ -31,7 +31,17 @@ pub fn gh_read(args: &[String]) -> Result<(), String> {
 
 //Validates wether or not a blacklisted item is in the string and wether it holds a real value.
 fn blacklist_value_validated(input: String) -> bool {
-    let parsed = input.trim().to_lowercase();
+    let mut chars: Vec<char> = input.chars().collect();
+
+    if let Some(first) = chars.first()
+        && (*first == '+' || *first == '-')
+    {
+        chars[0] = ' ';
+    }
+
+    let string_convert: String = chars.into_iter().collect();
+    let parsed = string_convert.trim().to_lowercase();
+
     for b in BLACKLIST {
         if &parsed[0..1] == "//" || &parsed[0..1] == "/*" {
             continue;
