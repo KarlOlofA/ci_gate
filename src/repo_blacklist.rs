@@ -43,15 +43,13 @@ fn blacklist_value_validated(input: String) -> bool {
     let parsed_chars: String = chars.into_iter().collect();
     let usable = parsed_chars.trim().to_lowercase();
 
+    if &usable[0..3] == "//" || &usable[0..3] == "/*" {
+        return false;
+    }
+
     println!("Parsed after edit ->{}<-", usable);
 
     for b in BLACKLIST {
-        if &usable[0..1] == "//" || &usable[0..1] == "/*" {
-            continue;
-        }
-
-        println!("First two ->{}<-", &usable[0..1]);
-
         let location = match usable.find(b) {
             Some(s) => s,
             None => continue,
